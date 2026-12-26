@@ -573,3 +573,15 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
 }
+
+
+#view-looks .view-head{position:relative;max-width:none;background:#e9e3d6;color:#302d28;padding:20px 35% 20px 18px;min-height:142px;align-content:center;border-radius:18px;overflow:hidden}
+#view-looks .view-head .art{position:absolute;right:1%;width:34%;max-width:160px;top:50%;transform:translateY(-50%)}
+#view-looks .view-head p{color:#524a40}
+#view-looks .view-head p:last-child{font-size:13px;line-height:1.6;word-break:keep-all}
+#h-looks{font-size:clamp(21px,6.5vw,36px);letter-spacing:-.055em}
+.card-stage{background:radial-gradient(ellipse at 50% 42%,#ffffff35,transparent 70%),var(--stage);padding-block:31px 12px}
+.card-stage .fig{filter:drop-shadow(0 6px 5px #21160720)}
+.card-title{font-weight:650;word-break:keep-all}
+#shareLook{background:var(--ink);color:var(--paper);font-weight:650}
+.chips-scroll button{min-height:40px}

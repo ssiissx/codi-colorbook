@@ -34,3 +34,17 @@ icons/                 앱 아이콘
 빌드 과정이 없는 정적 사이트입니다. `main`에 올리면 GitHub Actions가 GitHub Pages로 배포합니다.
 파일을 고친 뒤에는 `sw.js`의 `VERSION` 값을 올려 주면 휴대폰에 남은 이전 캐시가 정리됩니다.
 로컬에서 보려면 `python3 -m http.server 8000` 후 http://localhost:8000 을 엽니다.
+
+## 코디 조합 공유와 앱별 캐시 분리
+
+만들기 화면에서 조합 공유하기를 누르면 옷과 신발의 색을 텍스트로 공유합니다. 공유 창을 지원하지 않으면 복사를 시도하고, 복사 권한이 없으면 직접 선택할 수 있습니다. 앱 업데이트 시 코디 컬러북의 캐시만 정리합니다.
+
+### 모바일 동작 확인
+
+저장소 루트에서 Python과 Chromium으로 실행합니다.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/mobile.py
+```

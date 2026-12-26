@@ -1,5 +1,5 @@
 /* 코디 컬러북 서비스 워커: 한 번 열면 오프라인에서도 열린다 */
-const VERSION = 'codi-v1';
+const VERSION = 'codi-v3';
 const FONTS = 'codi-fonts';
 const ASSETS = [
   './', './index.html', './css/app.css', './js/data.js', './js/app.js', './manifest.webmanifest',
@@ -13,7 +13,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== FONTS).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('codi-') && k !== VERSION && k !== FONTS).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

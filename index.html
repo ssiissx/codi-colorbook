@@ -55,8 +55,8 @@
   <!-- 코디 -->
   <section class="view" id="view-looks" data-view="looks" aria-labelledby="h-looks" hidden>
     <div class="view-head">
-      <p class="eyebrow">Look book</p>
-      <h1 id="h-looks">오늘은 어떤 색으로 입을까</h1>
+      <svg class="art" viewBox="0 0 160 130" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-45 86 109)"><rect x="68" y="12" width="36" height="106" rx="3" fill="#fff9e9" stroke="#402213" stroke-opacity=".18"/><rect x="71" y="15" width="30" height="69" fill="#2e405d"/><path d="M72 89h23m-23 4h14" stroke="#a49b84"/></g><g transform="rotate(-22 86 109)"><rect x="68" y="12" width="36" height="106" rx="3" fill="#fff9e9" stroke="#402213" stroke-opacity=".18"/><rect x="71" y="15" width="30" height="69" fill="#317b75"/><path d="M72 89h23m-23 4h14" stroke="#a49b84"/></g><g transform="rotate(0 86 109)"><rect x="68" y="12" width="36" height="106" rx="3" fill="#fff9e9" stroke="#402213" stroke-opacity=".18"/><rect x="71" y="15" width="30" height="69" fill="#e0a339"/><path d="M72 89h23m-23 4h14" stroke="#a49b84"/></g><g transform="rotate(22 86 109)"><rect x="68" y="12" width="36" height="106" rx="3" fill="#fff9e9" stroke="#402213" stroke-opacity=".18"/><rect x="71" y="15" width="30" height="69" fill="#b64e35"/><path d="M72 89h23m-23 4h14" stroke="#a49b84"/></g><g transform="rotate(44 86 109)"><rect x="68" y="12" width="36" height="106" rx="3" fill="#fff9e9" stroke="#402213" stroke-opacity=".18"/><rect x="71" y="15" width="30" height="69" fill="#e89687"/><path d="M72 89h23m-23 4h14" stroke="#a49b84"/></g><circle cx="86" cy="109" r="4" fill="#342c2a"/></svg><p class="eyebrow">Look book</p>
+      <h1 id="h-looks">오늘의 색 조합</h1>
       <p>아우터·상의·하의 색을 먼저 보고, 신발과 액세서리는 그 위에 얹었다.</p>
     </div>
     <div class="install" id="install" hidden></div>
@@ -94,6 +94,8 @@
         <h2 id="verdictTitle"></h2>
         <p class="verdict-sub" id="verdictSub"></p>
         <ul class="checks" id="checks"></ul>
+        <button type="button" id="shareLook" style="margin-top:16px;border:1px solid currentColor;border-radius:22px;padding:12px 18px">조합 공유하기</button>
+        <textarea hidden readonly id="lookText" aria-label="복사할 코디" style="width:100%;margin-top:12px" rows="5"></textarea>
       </div>
     </div>
   </section>

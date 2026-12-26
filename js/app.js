@@ -524,6 +524,7 @@ function renderChecks() {
   prevChecks = next;
 }
 function updateBuild() {
+  $('#lookText').hidden = true;
   store.set('build', B);
   if (liveSvg) applyFigure(liveSvg, bFig());
   renderSeg(); renderOpts(); renderChecks();
@@ -578,6 +579,27 @@ $('#btnShuffle').addEventListener('click', () => {
   loadBuild(fromLook(l));
   toast(`‘${l.n}’ 조합을 입혀 봤어요.`);
 });
+$('#shareLook').addEventListener('click', async () => {
+  const text = ['코디 컬러북 · 오늘의 조합',
+    B.outer && `${B.len === 'coat' ? '코트' : '자켓'} · ${nm(B.outer)}`,
+    `${B.sleeve === 'short' ? '반팔 ' : ''}상의 · ${nm(B.top)}`,
+    `하의 · ${nm(B.bottom)}`, `신발 · ${nm(B.shoes)}`].filter(Boolean).join('\n');
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('조합을 복사했어요.');
+  } catch {
+    const box = $('#lookText');
+    box.value = text;
+    box.hidden = false;
+    box.select();
+    toast('선택한 내용을 복사해 주세요.');
+  }
+});
+
 $('#btnSave').addEventListener('click', () => {
   const nums = mine.map(m => +(m.n.match(/\d+$/) || [0])[0]);
   const n = (nums.length ? Math.max(...nums) : 0) + 1;
