@@ -1,5 +1,5 @@
 /* 코디 컬러북 서비스 워커: 한 번 열면 오프라인에서도 열린다 */
-const VERSION = 'codi-v3';
+const VERSION = 'codi-v4';
 const FONTS = 'codi-fonts';
 const ASSETS = [
   './', './index.html', './css/app.css', './js/data.js', './js/app.js', './manifest.webmanifest',

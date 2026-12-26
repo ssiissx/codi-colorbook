@@ -783,3 +783,26 @@ requestAnimationFrame(() => document.documentElement.classList.add('ready'));
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
+
+// The export runs inside the installed app so it can read its own local records.
+document.addEventListener('click', async event => {
+  if (!event.target.closest('.daily-export')) return;
+  try {
+    const data = {};
+    for (const key of ["codi.mine", "codi.favs"]) data[key] = JSON.parse(localStorage.getItem(key) || '[]');
+    if (!Object.values(data).some(list => list.length)) {
+      alert('아직 내보낼 기록이 없어요.');
+      return;
+    }
+    const file = new File([JSON.stringify({format:'daily-records-1', data})], 'records-codi.json', {type:'application/json'});
+    if (navigator.canShare?.({files:[file]})) {
+      try { await navigator.share({files:[file]}); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const link = document.createElement('a');
+    link.download = file.name;
+    link.href = URL.createObjectURL(file);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  } catch { alert('기록을 읽지 못했어요. 앱을 삭제하지 말고 저장 공간을 확인해 주세요.'); }
+});
